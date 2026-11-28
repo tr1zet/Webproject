@@ -1,0 +1,242 @@
+@use '../utils' as u;
+
+.site-shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 10%, var(--page-accent), transparent 34rem),
+    var(--page-bg);
+}
+
+.page-shell {
+  width: 100%;
+  min-height: calc(100vh - 5rem);
+  padding: 3rem 1.25rem;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.todo {
+  width: min(100%, 70rem);
+  min-width: 0;
+  min-height: 40rem;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid var(--border);
+  border-radius: u.$radius-large;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+
+  &__header,
+  &__toolbar,
+  &__summary {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  &__header {
+    margin-bottom: 2rem;
+  }
+
+  &__eyebrow,
+  &__counter,
+  &__owner {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    font-weight: 650;
+  }
+
+  &__eyebrow {
+    margin-bottom: 0.2rem;
+    color: var(--primary);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  &__owner {
+    margin-top: 0.35rem;
+  }
+
+  &__title {
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    letter-spacing: -0.04em;
+    line-height: 1.15;
+  }
+
+  &__toolbar {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  &__filters {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    min-height: 4.8rem;
+    align-items: end;
+    gap: 1rem;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--border);
+
+    .search {
+      width: 100%;
+      min-width: 0;
+      max-width: 34rem;
+    }
+  }
+
+  &__summary {
+    margin-block: 1.5rem 1rem;
+  }
+
+  &__list-title {
+    font-size: 1.05rem;
+  }
+
+  @media (max-width: u.$breakpoint-mobile) {
+    overflow: hidden;
+    min-height: calc(100vh - 1.5rem);
+    border-radius: 1.1rem;
+
+    &__header {
+      align-items: flex-start;
+    }
+
+    &__toolbar {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    &__header {
+      flex-direction: column;
+
+      > div {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .button {
+        width: 100%;
+      }
+    }
+
+    &__filters {
+      min-height: 0;
+      align-items: stretch;
+      flex-direction: column;
+    }
+  }
+}
+
+.view-tabs {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  gap: 0.4rem;
+  padding-bottom: 0.3rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+
+  &__button {
+    min-height: 2.75rem;
+    flex: 0 0 auto;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: u.$radius-small;
+    color: var(--text-secondary);
+    background: var(--surface-subtle);
+    font-weight: 720;
+
+    &[aria-selected='true'] {
+      border-color: var(--primary);
+      color: var(--primary-text);
+      background: var(--primary);
+    }
+
+    &:focus-visible {
+      @include u.focus-ring;
+    }
+  }
+
+  @media (max-width: u.$breakpoint-mobile) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    padding-bottom: 0;
+    overflow: visible;
+
+    &__button {
+      width: 100%;
+      min-height: 3rem;
+      padding-inline: 0.55rem;
+      white-space: normal;
+
+      &:last-child {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+}
+
+.filter-field {
+  display: grid;
+  min-width: min(100%, 13rem);
+  max-width: 100%;
+  gap: 0.35rem;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 700;
+
+  &__select {
+    min-height: 2.9rem;
+    padding: 0.65rem 2.4rem 0.65rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: u.$radius-small;
+    color: var(--text-primary);
+    background-color: var(--surface-subtle);
+    background-image:
+      linear-gradient(45deg, transparent 50%, var(--text-secondary) 50%),
+      linear-gradient(135deg, var(--text-secondary) 50%, transparent 50%);
+    background-position:
+      calc(100% - 1rem) 50%,
+      calc(100% - 0.7rem) 50%;
+    background-repeat: no-repeat;
+    background-size: 0.35rem 0.35rem;
+    appearance: none;
+
+    &:focus-visible {
+      @include u.focus-ring;
+      border-color: var(--primary);
+    }
+  }
+}
+
+.check-filter {
+  display: inline-flex;
+  min-height: 2.9rem;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 700;
+
+  input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    accent-color: var(--primary);
+
+    &:focus-visible {
+      @include u.focus-ring;
+    }
+  }
+}
+
+@media (max-width: u.$breakpoint-mobile) {
+  .page-shell {
+    padding: 1.5rem 0.75rem;
+  }
+}
