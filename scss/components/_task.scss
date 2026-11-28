@@ -1,0 +1,188 @@
+@use '../utils' as u;
+
+.task-list {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: u.$radius-medium;
+  background: var(--surface-subtle);
+
+  &__content {
+    display: grid;
+    min-width: 0;
+    flex: 1;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  &__details {
+    display: grid;
+    min-width: 0;
+    gap: 0.45rem;
+  }
+
+  &__checkbox {
+    width: 1.3rem;
+    height: 1.3rem;
+    margin: 0;
+    accent-color: var(--primary);
+    cursor: pointer;
+
+    &:focus-visible {
+      @include u.focus-ring;
+    }
+  }
+
+  &__title {
+    overflow-wrap: anywhere;
+    font-weight: 680;
+    cursor: pointer;
+  }
+
+  &__state {
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    color: var(--text-secondary);
+    background: var(--surface-hover);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  &__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  &__priority,
+  &__tag {
+    width: fit-content;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 720;
+  }
+
+  &__priority {
+    color: var(--priority-0);
+    background: var(--priority-0-bg);
+  }
+
+  &__tag {
+    color: var(--text-secondary);
+    background: var(--surface-hover);
+  }
+
+  &__dates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+
+    div {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+
+    dt {
+      font-weight: 750;
+    }
+
+    dd {
+      margin: 0;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 0.2rem;
+  }
+
+  &[data-done='true'] {
+    .task__title {
+      color: var(--text-muted);
+      text-decoration: line-through 2px;
+    }
+
+    .task__state {
+      color: var(--success);
+      background: var(--success-bg);
+    }
+  }
+
+  &[data-priority='1'] .task__priority {
+    color: var(--priority-1);
+    background: var(--priority-1-bg);
+  }
+
+  &[data-priority='2'] .task__priority {
+    color: var(--priority-2);
+    background: var(--priority-2-bg);
+  }
+
+  &[data-priority='3'] .task__priority {
+    color: var(--priority-3);
+    background: var(--priority-3-bg);
+  }
+
+  @media (max-width: u.$breakpoint-mobile) {
+    align-items: flex-start;
+    gap: 0.35rem;
+
+    &__content {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    &__state {
+      width: fit-content;
+      grid-column: 2;
+    }
+
+    &__details {
+      grid-column: 2;
+    }
+  }
+}
+
+.empty-state {
+  display: grid;
+  justify-items: center;
+  padding: clamp(3rem, 10vw, 5rem) 1rem;
+  color: var(--text-secondary);
+  text-align: center;
+
+  &__icon {
+    margin-bottom: 1rem;
+    color: var(--primary);
+  }
+
+  &__title {
+    margin-bottom: 0.4rem;
+    color: var(--text-primary);
+    font-size: 1.2rem;
+  }
+
+  &__text {
+    max-width: 27rem;
+  }
+}
